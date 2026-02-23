@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestion de Tareas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Gestion de Tareas</h1>
+
+  <!-- Formulario -->
+  <form id="tareaForm">
+    <input type="text" id="tareaInput" placeholder="Descripción de la tarea" required />
+    <input type="datetime-local" id="tareaDeadline" />
+    <button type="submit" id="agregarTarea">Agregar</button>
+  </form>
+
+  <!-- Lista de tareas -->
+  <ul id="tareaList"></ul>
+
+  <!-- Script principal -->
+  <script src="script.js"></script>
+</body>
+</html>

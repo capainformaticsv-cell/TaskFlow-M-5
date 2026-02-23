@@ -1,0 +1,129 @@
+
+/* /////////////////////////// Estilos Generales ///////////////////////////// */
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+}
+
+form {
+  margin-bottom: 20px;
+}
+
+input, button {
+  margin: 5px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  margin: 10px 0;
+}
+
+span {
+  margin-right: 10px;
+}
+/* //////////////////////////////////////////////////////////////////////////// */
+
+/* /////////////////////////// Tareas Vencidas //////////////////////////////// */
+.expirado {
+  color: #fff;
+  background: #e53935;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-weight: bold;
+  animation: blink 1s infinite; /* Aplica una animación llamada blink, Efecto parpadeo */
+
+}
+
+@keyframes blink { /* define animacion llamada blink */
+  0% { opacity: 1; } /*visible al inicio */
+  50% { opacity: 0.4; }/* en medio del ciclo se vuelve semitransparente */
+  100% { opacity: 1; }/* al final es visible nuevamente */
+}
+/* //////////////////////////////////////////////////////////////////////////// */
+
+/* /////////////////////////////// Notificaciones //////////////////////////// */
+.notificacion {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: #4caf50; /* verde para éxito */
+  color: white;
+  padding: 12px 20px;
+  border-radius: 5px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  z-index: 1000;
+  animation: aparecer 0.3s ease-out;
+}
+
+.notificacion.error {
+  background-color: #f44336; /* rojo para error */
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* //////////////////////////////////////////////////////////////////////////// */
+
+/* //////////////////////////// Lista de Tareas /////////////////////////////// */
+#tareaList li {
+  list-style: none;
+  margin: 8px 0;
+  padding: 10px;
+  background: #f9f9f9;
+  border-left: 4px solid #2196f3; /* azul para tareas activas */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+#tareaList li.expirado {
+  background: #ffe5e5; /* fondo rojo claro */
+  border-left: 4px solid #f44336; /* rojo fuerte */
+  color: #b71c1c; /* texto rojo oscuro */
+}
+
+#tareaList li span.expirado {
+  font-weight: bold;
+}
+/* //////////////////////////////////////////////////////////////////////////// */
+
+/* ////////////////////////////// Botones ///////////////////////////////////// */
+#tareaList button {
+  margin-left: 8px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+#tareaList button[data-action="edit"] {
+  background-color: #ff9800;
+  color: white;
+}
+
+#tareaList button[data-action="delete"] {
+  background-color: #f44336;
+  color: white;
+}
+/* //////////////////////////////////////////////////////////////////////////// */
+
+/* ///////////////////////////Contador Regresivo ////////////////////////////// */
+.contador {
+  margin-left: auto;   /* empuja el contador a la derecha */
+  font-size: 13px;
+  color: #555;
+}
+
+li.expirado .contador {
+  color: #b71c1c;
+  font-weight: bold;
+}
+/* //////////////////////////////////////////////////////////////////////////// */
